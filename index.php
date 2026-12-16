@@ -34,8 +34,20 @@ if ($relativePath !== '') {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Seznam souborů a složek</title>
+    <link rel="canonical" href="https://alba-rosa.cz/ICT/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Alba-rosa.cz">
+    <meta property="og:locale" content="cs_CZ">
+    <meta property="og:title" content="Školní projekty z ICT">
+    <meta property="og:description" content="Seznam souborů a složek s ukázkami webových stránek v HTML a CSS.">
+    <meta property="og:url" content="https://alba-rosa.cz/ICT/">
+    <meta property="og:image" content="https://alba-rosa.cz/api/og-image?app=ict&amp;title=%C5%A0koln%C3%AD+projekty+z+ICT&amp;label=ICT">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
     <meta name="description" content="Školní projekty z ICT (HTML a CSS): seznam souborů a složek s ukázkami webových stránek, formulářů, rozvrhu a responzivního designu.">
-    <link rel="icon" type="image/x-icon" href="assets/img/icon.ico">
+    <link rel="icon" href="https://alba-rosa.cz/static/logos/ict.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="https://alba-rosa.cz/static/logos/ict-180.png">
     <link href="assets/css/bootstrap.used.min.css" rel="stylesheet">
     <style>
         /* Font Awesome Free 6.7.2 solid (https://fontawesome.com, SIL OFL 1.1): only the glyphs this page uses
@@ -175,6 +187,7 @@ if ($relativePath !== '') {
             color: var(--bs-secondary-color);
         }
     </style>
+  <script src="/static/consent.js" defer></script>
 </head>
 
 <body data-bs-theme="auto">
