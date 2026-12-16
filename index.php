@@ -34,11 +34,38 @@ if ($relativePath !== '') {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Seznam souborů a složek</title>
+    <meta name="description" content="Školní projekty z ICT (HTML a CSS): seznam souborů a složek s ukázkami webových stránek, formulářů, rozvrhu a responzivního designu.">
     <link rel="icon" type="image/x-icon" href="assets/img/icon.ico">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="https://kit.fontawesome.com/865012b7e6.js" crossorigin="anonymous"></script>
+    <link href="assets/css/bootstrap.used.min.css" rel="stylesheet">
     <style>
+        /* Font Awesome Free 6.7.2 solid (https://fontawesome.com, SIL OFL 1.1): only the glyphs this page uses
+           (sun, moon, folder, file, arrow-left), inlined instead of loading the whole icon kit */
+        @font-face {
+            font-family: "Font Awesome 6 Free";
+            font-style: normal;
+            font-weight: 900;
+            font-display: block;
+            src: url("data:font/woff2;base64,d09GMgABAAAAAAL0AAoAAAAABRwAAAKuAwcFAAAAAAAAAAAAAAAAAAAAAAAAAAAABmAATMqFeAE2AiQDGMsOBCAFBgcgG2kEAK4L6LG9BnVUKrubxotho1ifPKmULxOWORhBtVZl9RwwSiBF6lgBCokO+NlYUG79h//wKJ/tDTjk5gcKLeXQ09i6XMtsDpJ7guwDZ+bydo9SIN0KR7YsJJGxJ+sqJMnWmDem9tuAAGCD8wGQMuPhA1Lta7TBgJvBHVxTH39R9vhTH0H2Pa0iMJKH0m2bpfmm25B5KOgQpmYt6N9DUXKcJ8XEZhxjpeP/yZtoUp6xzqjzLMv721tePO/iNy/xyQYCYjne0QcSMjTJBFhF5vepUCZJv/jOsXd5jo+8HVb7sfa15q3mVhAhbotCMM5cSZuohUgqjmyWJsbQlAoaaqol20yIQAx5Rfl3Z59HXAlslWUsfpzIP0MYkJ3N8nKUZwtWygX5qfign9ZxnlmN1Sk0CZpmxpCt9QWwOin07cTds4p3NjQAsvt5XUWzOQnJJy8Ag7Hc7YZhWWh3YIncEJ+6DVE/a4kyG1ObWqjimOo8iil3Ud3TsU4Ju6M8qNw5xD8i+Z0SniHjriYIltNfCHdLIcuf8yUO35YcuyRaEAnPD0LYJOHLBSMYA5IJ5YYbrAXJZkxLGRnRiCI5Lp7FESp9uyUKS89MII0TQ6tBzyag3Uri3xWv/iKcl/LWZZnreFtbnuPKy6YkpNw/KhNyjiyFVv60GIXdLqpa48Uu6utHo9ls5No10g8fe3YsuUz/HS1b96neY9PDYQPShlWnRfhFkOLISKixRBCNoLAUZDYzofD1TUFiIzzvMXqxOBmPhgCjYRxtHy2UeV6pUtudnOCd7rzAnVJQgDyBl/zV4Qj4ZlAogMMj2pscm6NfKnBggqzUYxd3P8/GXxmcwZc4/LCP+3VRJsUU/J26pCEfwIKaVRJ3RIGEeJHNs4Xyh/NOvG8brgRKXMlAUJyXyAAA") format("woff2");
+        }
+
+        .fas {
+            -moz-osx-font-smoothing: grayscale;
+            -webkit-font-smoothing: antialiased;
+            display: inline-block;
+            font-style: normal;
+            font-variant: normal;
+            line-height: 1;
+            text-rendering: auto;
+            font-family: "Font Awesome 6 Free";
+            font-weight: 900;
+        }
+
+        .fa-sun:before { content: "\f185"; }
+        .fa-moon:before { content: "\f186"; }
+        .fa-folder:before { content: "\f07b"; }
+        .fa-file:before { content: "\f15b"; }
+        .fa-arrow-left:before { content: "\f060"; }
+
         :root {
             color-scheme: light dark;
         }
@@ -101,7 +128,8 @@ if ($relativePath !== '') {
 
         .file-meta {
             font-size: 0.9em;
-            color: gray;
+            /* was gray, which is below 4.5:1 contrast on white */
+            color: var(--bs-secondary-color);
         }
 
         .file-meta div span {
@@ -144,7 +172,7 @@ if ($relativePath !== '') {
             border: 1px solid rgba(0, 0, 0, 0.1);
             text-align: center;
             font-size: 0.9em;
-            color: gray;
+            color: var(--bs-secondary-color);
         }
     </style>
 </head>
@@ -163,7 +191,7 @@ if ($relativePath !== '') {
     <div class="container">
         <div class="dark-mode-toggle">
             <div class="d-flex align-items-center">
-                <img src="assets/img/icon.ico" alt="Logo">
+                <img src="assets/img/logo-80.webp" alt="Logo" width="40" height="40">
                 <h1 class="ms-3">Seznam souborů a složek</h1>
             </div>
             <button class="btn btn-outline-secondary d-flex align-items-center" id="toggleTheme">
@@ -171,7 +199,7 @@ if ($relativePath !== '') {
                 <span class="ms-2">Přepnout téma</span>
             </button>
         </div>
-        <div class="file-list">
+        <main class="file-list">
             <?php if (!$isBaseDir): ?>
                 <div class="mb-3">
                     <a href="?dir=<?php echo urlencode($parentDir); ?>" class="btn btn-outline-primary">
@@ -222,7 +250,7 @@ if ($relativePath !== '') {
                     </li>
                 <?php endforeach; ?>
             </ul>
-        </div>
+        </main>
         <footer>
             Vytvořil Jiří Boucník | <a href="https://alba-rosa.cz" target="_blank">alba-rosa.cz</a>
         </footer>
